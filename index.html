@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تثبيت تطبيقات على شاشة سامسونج من غير فلاشة — صلاة لانشر خطوة بخطوة</title>
+<meta name="description" content="طريقة تثبيت تطبيقات على شاشة سامسونج الذكية من غير فلاشة ومن غير متجر: Developer Mode، كود 12345، وبرنامج Apps2Samsung — خطوة بخطوة بالعربي، وصلاة لانشر كمثال.">
+<meta name="theme-color" content="#080c0a">
+<link rel="canonical" href="https://abdok30303-coder.github.io/salah-launcher-site/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYTEyMTAiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlMmJkNzIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iMyIvPgogICAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSIzIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAzMiAzMikiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMi42IiBmaWxsPSIjZjRkY2E2Ii8+Cjwvc3ZnPgo=">
+<meta property="og:type" content="article">
+<meta property="og:title" content="تثبيت تطبيقات على شاشة سامسونج من غير فلاشة — خطوة بخطوة">
+<meta property="og:description" content="Developer Mode وكود 12345 وApps2Samsung: تثبيت أي تطبيق wgt على شاشة سامسونج من غير متجر ولا فلاشة.">
+<meta property="og:url" content="https://salah-launcher.netlify.app/install/">
+<meta property="og:image" content="https://salah-launcher.netlify.app/assets/img/home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b09;
+  --bg-2:#0a1210;
+  --ink:#f2f0e9;
+  --ink-dim:#b3bcb5;
+  --ink-soft:#8d978f;
+  --gold:#e2bd72;
+  --gold-2:#f4dca6;
+  --gold-deep:#a9843c;
+  --line:rgba(226,189,114,.16);
+  --line-soft:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.045);
+  --glass-2:rgba(255,255,255,.07);
+  --radius:22px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --max:1160px;
+  --font-ar:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-en:"Inter","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html[lang="ar"] body{font-family:var(--font-ar)}
+html[lang="en"] body{font-family:var(--font-en)}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(900px 600px at 78% -8%, rgba(226,189,114,.10), transparent 62%),
+    radial-gradient(760px 520px at 8% 4%, rgba(58,120,92,.14), transparent 60%),
+    linear-gradient(180deg,#080d0b 0%, #070b09 42%, #050806 100%);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:3px 3px;
+}
+
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+.wrap-narrow{max-width:860px}
+
+.skip{
+  position:absolute;inset-inline-start:-9999px;top:8px;z-index:99;
+  background:var(--gold);color:#1a1408;padding:10px 16px;border-radius:10px;font-weight:700;
+}
+.skip:focus{inset-inline-start:16px}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(18px) saturate(130%);
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  background:linear-gradient(180deg, rgba(7,11,9,.92), rgba(7,11,9,.62));
+  border-bottom:1px solid var(--line-soft);
+}
+.head-inner{display:flex;align-items:center;gap:18px;min-height:70px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand-mark{
+  width:34px;height:34px;color:var(--gold);display:grid;place-items:center;
+  filter:drop-shadow(0 0 12px rgba(226,189,114,.28));
+}
+.brand-mark svg{width:100%;height:100%}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text strong{font-size:17px;font-weight:800;letter-spacing:0}
+.brand-text small{font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em}
+
+.head-nav{display:flex;align-items:center;gap:22px;margin-inline-start:auto;margin-inline-end:auto}
+.head-nav a{font-size:15px;color:var(--ink-dim);transition:color .18s ease}
+.head-nav a:hover{color:var(--gold-2)}
+
+.head-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.lang{
+  font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-dim);
+  background:var(--glass);border:1px solid var(--line-soft);
+  border-radius:999px;padding:7px 14px;cursor:pointer;transition:.18s ease;
+  min-width:52px;
+}
+.lang:hover{color:var(--gold-2);border-color:var(--line)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:14px;padding:13px 20px;font-weight:700;font-size:16px;
+  border:1px solid transparent;transition:transform .16s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  cursor:pointer;text-align:start;
+}
+.btn-sm{padding:9px 16px;font-size:14.5px;border-radius:12px}
+.btn-lg{padding:16px 22px;font-size:17px;border-radius:16px}
+.btn-block{width:100%}
+.btn-gold{
+  background:linear-gradient(180deg,var(--gold-2),var(--gold) 55%,#cfa75c);
+  color:#1b1405;box-shadow:0 10px 26px rgba(226,189,114,.22), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(226,189,114,.3), inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ghost{
+  background:var(--glass);border-color:var(--line);color:var(--ink);
+  backdrop-filter:blur(12px);
+}
+.btn-ghost:hover{border-color:rgba(226,189,114,.4);background:var(--glass-2)}
+.btn-text{
+  background:none;border:none;color:var(--gold-2);padding:12px 6px;font-size:15px;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(226,189,114,.45);
+}
+.btn-ico{width:22px;height:22px;flex:0 0 auto;display:grid;place-items:center}
+.btn-ico svg{width:100%;height:100%}
+.btn-txt{display:flex;flex-direction:column;line-height:1.3;text-align:start}
+.btn-txt strong{font-size:16.5px;font-weight:800}
+.btn-txt small{font-size:12.5px;font-weight:500;opacity:.72;margin-top:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:64px 0 44px;overflow:hidden}
+.hero-glow{
+  position:absolute;inset-inline-end:-10%;top:-140px;width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle, rgba(226,189,114,.13), transparent 68%);
+  filter:blur(10px);pointer-events:none;
+}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--gold-2);
+  background:rgba(226,189,114,.08);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;margin-bottom:22px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+.hero h1{
+  font-size:clamp(42px,7vw,76px);
+  font-weight:800;
+  letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fdf6e4 10%, var(--gold-2) 46%, #c69b4c 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(226,189,114,.16));
+}
+.lead{margin-top:18px;font-size:18px;color:var(--ink-dim);max-width:46ch;line-height:1.85}
+
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0}
+.chips li{
+  font-size:13px;color:var(--ink-dim);background:var(--glass);
+  border:1px solid var(--line-soft);border-radius:999px;padding:6px 13px;
+}
+
+.cta-stack{margin-top:30px;display:grid;gap:11px;max-width:430px}
+.cta-note{font-size:13.5px;color:var(--ink-soft);text-align:center;margin-top:2px}
+
+.hero-visual{position:relative}
+.tv{
+  position:relative;border-radius:20px;padding:10px;
+  background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+  border:1px solid var(--line);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.tv-screen{border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.tv-screen img{width:100%;height:100%;object-fit:cover}
+.tv-foot{display:block;height:4px;margin:8px auto 0;width:34%;border-radius:99px;background:rgba(255,255,255,.14)}
+
+.hero-caption{
+  display:flex;align-items:center;gap:9px;margin-top:16px;
+  font-size:13.5px;color:var(--ink-soft);
+}
+.hero-caption .dot{flex:0 0 auto}
+section[id]{scroll-margin-top:88px}
+
+/* ---------- bands ---------- */
+.band{padding:74px 0;border-top:1px solid var(--line-soft)}
+.sec-head{max-width:62ch;margin-bottom:34px}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em}
+.sec-head p{margin-top:10px;color:var(--ink-soft);font-size:16.5px}
+
+/* ---------- video ---------- */
+.video-frame{
+  border-radius:24px;overflow:hidden;border:1px solid var(--line);
+  background:#000;box-shadow:var(--shadow);
+}
+.video-frame video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+
+/* ---------- gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.shot{
+  margin:0;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line-soft);background:var(--glass);
+  transition:border-color .2s ease, transform .2s ease;
+}
+.shot:hover{border-color:var(--line);transform:translateY(-2px)}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{
+  padding:13px 16px;font-size:14.5px;color:var(--ink-dim);
+  border-top:1px solid var(--line-soft);
+}
+.shot-wide{grid-column:span 2}
+
+/* ---------- feature cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  position:relative;border-radius:var(--radius);padding:26px 24px 24px;
+  background:linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.028));
+  border:1px solid var(--line-soft);
+  backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:border-color .2s ease, transform .2s ease;
+}
+.card:hover{border-color:var(--line);transform:translateY(-3px)}
+.ico{
+  display:grid;place-items:center;width:46px;height:46px;border-radius:14px;
+  color:var(--gold);background:rgba(226,189,114,.09);border:1px solid var(--line);
+  margin-bottom:16px;
+}
+.ico svg{width:24px;height:24px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--ink-dim);font-size:15px;line-height:1.8}
+
+.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px}
+.ticks li{
+  position:relative;padding-inline-start:22px;font-size:13.8px;color:var(--ink-soft);
+}
+.ticks li::before{
+  content:"";position:absolute;inset-inline-start:0;top:.62em;
+  width:9px;height:9px;border-radius:3px;
+  border:1px solid rgba(226,189,114,.55);
+  background:rgba(226,189,114,.18);
+}
+
+.extras{
+  margin-top:22px;border-radius:var(--radius);padding:26px 24px;
+  background:var(--glass);border:1px solid var(--line-soft);
+}
+.extras h3{font-size:17px;margin-bottom:14px;color:var(--gold-2)}
+.extras-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
+.extras-list li{
+  font-size:14px;color:var(--ink-dim);
+  border:1px solid var(--line-soft);border-radius:999px;padding:7px 14px;
+  background:rgba(255,255,255,.03);
+}
+
+/* ---------- install ---------- */
+.band-install{background:linear-gradient(180deg, rgba(226,189,114,.035), transparent 60%)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.step{
+  display:flex;gap:20px;align-items:flex-start;
+  border-radius:var(--radius);padding:26px 26px;
+  background:var(--glass);border:1px solid var(--line-soft);
+}
+.step-primary{
+  background:linear-gradient(180deg, rgba(226,189,114,.10), rgba(226,189,114,.03));
+  border-color:var(--line);
+  box-shadow:0 18px 44px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.step-num{
+  flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  font-weight:800;font-size:19px;color:var(--gold-2);
+  background:rgba(226,189,114,.12);border:1px solid var(--line);
+}
+.step-primary .step-num{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1b1405;border-color:transparent}
+.step-body{flex:1 1 auto;min-width:0}
+.step-body h3{font-size:20px;margin-bottom:8px}
+.step-body p{color:var(--ink-dim);font-size:15.5px;line-height:1.85}
+.step-body .btn{margin-top:16px}
+.step-note{font-size:13px;color:var(--ink-soft);margin-top:10px}
+.step-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+
+.callout{
+  margin-top:18px;border-radius:18px;padding:22px 24px;
+  border:1px solid rgba(226,189,114,.28);
+  background:rgba(226,189,114,.06);
+}
+.callout h3{font-size:16px;color:var(--gold-2);margin-bottom:6px}
+.callout p{color:var(--ink-dim);font-size:14.8px}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:10px}
+.faq details{
+  border-radius:16px;border:1px solid var(--line-soft);
+  background:var(--glass);overflow:hidden;
+}
+.faq details[open]{border-color:var(--line);background:var(--glass-2)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:16.5px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";flex:0 0 auto;width:9px;height:9px;
+  border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  transform:rotate(45deg);transition:transform .2s ease;margin-inline-start:6px;
+  margin-top:-3px;
+}
+.faq details[open] summary::after{transform:rotate(225deg);margin-top:3px}
+.faq details p{padding:0 22px 20px;color:var(--ink-dim);font-size:15.3px;line-height:1.9}
+
+/* ---------- final cta ---------- */
+.band-cta{padding:60px 0 76px}
+.cta-box{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  border-radius:26px;padding:34px 32px;
+  background:linear-gradient(135deg, rgba(226,189,114,.14), rgba(255,255,255,.03));
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.cta-box h2{font-size:clamp(24px,3vw,32px)}
+.cta-box p{color:var(--ink-dim);margin-top:8px;font-size:16px}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line-soft);padding:38px 0 46px;background:rgba(0,0,0,.25)}
+.foot-inner{display:grid;gap:22px;grid-template-columns:1.2fr 1fr;align-items:start}
+.foot-brand{display:flex;gap:12px;align-items:flex-start}
+.foot-brand p{color:var(--ink-soft);font-size:14.5px;max-width:38ch}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px;justify-content:flex-end}
+.foot-links a{font-size:14.5px;color:var(--ink-dim)}
+.foot-links a:hover{color:var(--gold-2)}
+.foot-credit{grid-column:1/-1;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line-soft);padding-top:18px}
+
+/* ---------- LTR tweaks ---------- */
+html[dir="ltr"] .lead{max-width:52ch}
+html[dir="ltr"] .btn-txt{text-align:start}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .head-nav{display:none}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-visual{order:-1}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .foot-inner{grid-template-columns:1fr}
+  .foot-links{justify-content:flex-start}
+}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .hero{padding:40px 0 34px}
+  .band{padding:54px 0}
+  .lead{font-size:16.5px}
+  .cta-stack{max-width:none}
+  .gallery{grid-template-columns:1fr;gap:14px}
+  .shot-wide{grid-column:auto}
+  .shot-wide img{aspect-ratio:16/9}
+  .cards{grid-template-columns:1fr}
+  .step{flex-direction:column;gap:14px;padding:22px}
+  .cta-box{padding:26px 22px}
+  .cta-box .btn{width:100%}
+  .brand-text small{display:none}
+  .head-inner{min-height:62px;gap:10px}
+  .btn-txt strong{font-size:15.5px}
+  .btn-txt small{font-size:11.8px}
+  .wrap{padding:0 18px}
+  .sec-head{margin-bottom:26px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ar","name":"تثبيت تطبيق على شاشة سامسونج من غير فلاشة","description":"تثبيت ملف wgt على تلفزيون سامسونج Tizen عن طريق Developer Mode وبرنامج Apps2Samsung.","totalTime":"PT15M","tool":[{"@type":"HowToTool","name":"Apps2Samsung"},{"@type":"HowToTool","name":"ريموت سامسونج"}],"step":[
+{"@type":"HowToStep","name":"افتح Apps من الريموت","text":"دوس Home في الريموت وافتح Apps."},
+{"@type":"HowToStep","name":"اكتب 12345","text":"اكتب 12345 بالريموت. على Tizen 10 انزل الأول لخانة App Settings وبعدها اكتب الكود."},
+{"@type":"HowToStep","name":"شغّل Developer Mode","text":"شغّل Developer Mode واكتب Host PC IP: عنوان الكمبيوتر اللي عليه Apps2Samsung."},
+{"@type":"HowToStep","name":"ريستارت كامل","text":"ريستارت كامل للتلفزيون من زرار الباور، مش standby."},
+{"@type":"HowToStep","name":"سكان من Apps2Samsung","text":"افتح Apps2Samsung على الكمبيوتر، اعمل سكان للشبكة، واختار تلفزيونك."},
+{"@type":"HowToStep","name":"ثبّت ملف wgt","text":"اختار ملف wgt واضغط تثبيت."}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="https://salah-launcher.netlify.app/" aria-label="Salah Launcher">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="9.5" y="9.5" width="21" height="21" rx="2.5"/>
+          <rect x="9.5" y="9.5" width="21" height="21" rx="2.5" transform="rotate(45 20 20)"/>
+          <circle cx="20" cy="20" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>صلاة لانشر</strong><small>للتلفزيونات الذكية</small></span>
+    </a>
+    <nav class="head-nav" aria-label="روابط">
+      <a href="https://salah-launcher.netlify.app/#features">المزايا</a>
+      <a href="https://salah-launcher.netlify.app/#faq">أسئلة</a>
+      <a href="https://salah-launcher.netlify.app/">الصفحة الرئيسية</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-gold btn-sm" href="https://apps2samsung.com/install/?app=Salah%20Launcher" target="_blank" rel="noopener">ثبّت صلاة لانشر</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band band-install">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span>تلفزيونات سامسونج الذكية من 2022 فأحدث</span></p>
+        <h1>تثبيت تطبيقات على شاشة سامسونج من غير فلاشة</h1>
+        <p>شاشتك بتقبل تطبيقات من برّه متجر سامسونج، ومش محتاج فلاشة ولا كابل. الخطوات دي بتشتغل مع أي ملف <b>wgt</b>، وهنستخدم <b>صلاة لانشر</b> كمثال: مواقيت وأذان، مصحف كامل بدون إنترنت، أذكار، وإذاعات قرآن — مجاني ومفتوح المصدر وبدون إعلانات.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>من الريموت: <b>Home</b> وبعدها <b>Apps</b></h3>
+            <p>دوس زرار الهوم، وافتح شاشة التطبيقات.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>اكتب <b>12345</b> بالريموت</h3>
+            <p>هيفتح لوحة أرقام على الشاشة، اكتب ١٢٣٤٥.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>على Tizen 10: انزل لـ<b>App Settings</b> الأول</h3>
+            <p>على الشاشات الأحدث، الكود بيتكتب جوه <b>App Settings</b> مش على شاشة Apps. على الأقدم من كده، شاشة Apps كفاية.</p>
+            <p class="step-note">تلفزيونات أقدم من غير App Settings: اكتب الكود على شاشة Apps على طول.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div class="step-body">
+            <h3>شغّل <b>Developer Mode</b> واكتب <b>Host PC IP</b></h3>
+            <p>شغّل المفتاح، واكتب في خانة Host PC IP عنوان الكمبيوتر اللي عليه Apps2Samsung. العنوان ظاهر جوه البرنامج نفسه.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div class="step-body">
+            <h3>ريستارت كامل للتلفزيون</h3>
+            <p>دوس باور مطوّل لحد ما اللوجو يظهر، أو افصل الكهربا تلاتين ثانية. الـstandby مش كفاية.</p>
+          </div>
+        </li>
+        <li class="step step-primary">
+          <span class="step-num" aria-hidden="true">6</span>
+          <div class="step-body">
+            <h3>من الكمبيوتر: <b>Apps2Samsung</b> ← سكان ← اختار التلفزيون ← ملف <b>wgt</b></h3>
+            <p>افتح Apps2Samsung، اعمل سكان للشبكة، اختار تلفزيونك، واختار ملف wgt من صفحة الإصدار. اضغط تثبيت، والتطبيق هيظهر في قائمة تطبيقات التلفزيون.</p>
+            <div class="step-actions">
+              <a class="btn btn-gold btn-block" href="https://apps2samsung.com/install/?app=Salah%20Launcher" target="_blank" rel="noopener">ثبّت صلاة لانشر من كتالوج Apps2Samsung</a>
+              <a class="btn btn-ghost" href="https://github.com/abdok30303-coder/apl-plus-musalla/releases/latest" target="_blank" rel="noopener">نزّل ملف wgt من GitHub</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="callout">
+        <h3>حاجتين بتوقف التثبيت أكتر من غيرهم</h3>
+        <p>التلفزيون والكمبيوتر على نفس الشبكة، والـVPN مقفول على الكمبيوتر. ولو الأرقام ظهرت مقلوبة في خانة الـIP، اكتبها بالعكس.</p>
+      </aside>
+
+      <aside class="callout">
+        <h3>محتاج حساب سامسونج؟</h3>
+        <p>أول مرة بس، Apps2Samsung ممكن يطلب تسجيل دخول بحساب سامسونج علشان شهادة التوقيع، وبعدها الشهادة بتتحفظ على الجهاز. وفيه بديل: شهادة Tizen محلية من غير حساب — بعض التلفزيونات بترفضها.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap wrap-narrow">
+      <div class="sec-head"><h2>أسئلة عن التثبيت</h2></div>
+      <div class="faq">
+        <details>
+          <summary>هل التثبيت من غير فلاشة بيشيل ضمان التلفزيون؟</summary>
+          <p>لأ. الطريقة دي بتستخدم Developer Mode الرسمي في Tizen، ومش بتغيّر نظام التلفزيون ولا بتفتحه. تقدر تقفل Developer Mode في أي وقت.</p>
+        </details>
+        <details>
+          <summary>الكود 12345 مش بيفتح حاجة، أعمل إيه؟</summary>
+          <p>اتأكد إنك كتبته على شاشة Apps، وإنك على Tizen 6.5 فأحدث. على Tizen 10 الكود بيتكتب جوه App Settings. لو لسه مش بيفتح، جرّب كتابته بالريموت الأصلي مش ريموت تطبيق الموبايل.</p>
+        </details>
+        <details>
+          <summary>Apps2Samsung مش لاقي التلفزيون في السكان</summary>
+          <p>اتأكد إن الجهازين على نفس الشبكة، والـVPN مقفول، وإن الـIP اللي كتبته هو بتاع الكمبيوتر. جرّب ريستارت كامل للتلفزيون بعد تشغيل Developer Mode.</p>
+        </details>
+        <details>
+          <summary>إيه اللي هستفيده من صلاة لانشر تحديدًا؟</summary>
+          <p>شاشة رئيسية بدل شاشة سامسونج: الساعة والتاريخ الهجري ومواقيت الصلاة والعدّاد للصلاة الجاية، مصحف كامل بيفتح بدون إنترنت، أذكار، إذاعات قرآن، مهام للأطفال، وحاسبات المواريث والزكاة. مجاني ومفتوح المصدر وبدون إعلانات، وكل حاجة بالريموت.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-cta">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>جاهز تجرّبه؟</h2>
+        <p>صلاة لانشر مجاني ومفتوح المصدر، والتثبيت بياخد أقل من ربع ساعة.</p>
+        <div class="cta-stack">
+          <a class="btn btn-gold btn-lg" href="https://apps2samsung.com/install/?app=Salah%20Launcher" target="_blank" rel="noopener">ثبّت من كتالوج Apps2Samsung</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/abdok30303-coder/apl-plus-musalla/releases/latest" target="_blank" rel="noopener">نزّل ملف wgt</a>
+        </div>
+        <p class="cta-note">لو تلفزيونك أقدم من 2022، اكتب موديله في Issues على GitHub قبل التثبيت.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <p>صلاة لانشر — مجاني ومفتوح المصدر، ويعمل على تلفزيونات سامسونج الذكية.</p>
+    </div>
+    <nav class="foot-links" aria-label="Links">
+      <a href="https://github.com/abdok30303-coder/apl-plus-musalla" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/abdok30303-coder/apl-plus-musalla/releases" target="_blank" rel="noopener">كل الإصدارات</a>
+      <a href="https://github.com/abdok30303-coder/apl-plus-musalla/blob/main/docs/INSTALL.md" target="_blank" rel="noopener">دليل التثبيت</a>
+      <a href="https://salah-launcher.netlify.app/">الصفحة الرئيسية</a>
+    </nav>
+    <p class="foot-credit">مبني على APL Launcher من Knikt، برخصة MIT. كل الحقوق محفوظة لأصحابها.</p>
+  </div>
+</footer>
+</body>
+</html>
